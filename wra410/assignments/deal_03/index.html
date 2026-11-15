@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WRA 410 Assignment 03</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="preloader-wrapper">
+      <p>Loading</p>
+      <div id="preloader"></div>
+    </div>
+    <header>
+      <div class="header-text">
+        <h1>This Day In History</h1>
+        <p>
+          This site displays notable events on the selected day throughout
+          history.
+        </p>
+      </div>
+      <div class="header-rule">
+        <hr />
+      </div>
+      <div id="error"></div>
+      <div class="input-wrapper">
+        <label for="month" class="input-container"
+          ><p>Month</p>
+          <input type="text" id="month" name="month"
+        /></label>
+        <label for="day" class="input-container"
+          ><p>Day</p>
+          <input type="text" id="day" name="day"
+        /></label>
+      </div>
+    </header>
+    <div id="content"></div>
+    <footer>
+      <div id="footer-scrollbar">
+        <hr id="footer-scrollbar-filled" />
+        <hr id="footer-scrollbar-unfilled" />
+      </div>
+      <div class="footer-content">
+        <p>
+          This project is powered by
+          <a href="https://www.mediawiki.org/wiki/Wikimedia_REST_API"
+            >Wikimedia APIs</a
+          >
+        </p>
+        <small>Copyright &#169; 2026 Logan Deal. All Rights Reserved</small>
+      </div>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>

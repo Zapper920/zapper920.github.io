@@ -1,0 +1,275 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+:root {
+    --font-sans: "IBM Plex Sans", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  font-family:
+    var(--font-sans);
+}
+
+*:focus {
+    outline: 1px solid #29c3d1;
+    outline-offset: 1px;
+}
+
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+body {
+  width: 100dvw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: black;
+  background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.5' intercept='-0.75'/%3E%3CfeFuncG type='linear' slope='2.5' intercept='-0.75'/%3E%3CfeFuncB type='linear' slope='2.5' intercept='-0.75'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.15'/%3E%3C/svg%3E"),  
+  linear-gradient(0deg, #151515, #1D1D1D);
+      background-blend-mode: overlay, normal;
+  background-attachment: fixed;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
+  padding: 2rem;
+  padding-top: 3rem;
+  background-color: #222;
+  color: #fff;
+  border-bottom: 1px solid #ffffff22;
+  position: sticky;
+  top: 0px;
+}
+
+.header-rule {
+    width: 100%;
+    max-width: 50rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+header hr {
+        width: 50px;
+    background-color: 1px solid #ffffff88;
+}
+
+.header-text {
+  width: 100%;
+  max-width: 50rem;
+  display: flex;
+  flex-direction: column;
+}
+.header-text h1 {
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    font-weight: 900;
+    margin-bottom: 0.25rem;
+}
+.header-text p {
+    font-style: italic;
+}
+
+.input-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 50rem;
+}
+
+.input-container {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input-container p {
+    font-size: small;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.input-container input {
+    background-color: #262626;
+    color: white;
+    border: 1px solid #ffffff66;
+    border-radius: 0.5rem;
+    padding: 0.375rem;
+    font-family: var(--font-mono);
+    transition: background-color 0.2s ease-in-out;
+}
+.input-container input:hover, .input-container input:active {
+    background-color: #2d2d2d
+}
+
+#content {
+  max-width: 50rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem;
+}
+#content .event {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: white;
+  background-color: #222;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ffffff22;
+  transition: background-color .2s ease-in-out;
+  transition: border .2s ease-in-out;
+  cursor: pointer;
+}
+#content .event:hover {
+    background-color: #2a2a2a;
+    border: 1px solid #ffffff33;
+}
+
+#content .event .year {
+    font-weight: 900;
+    font-family: var(--font-mono)
+}
+
+#content hr {
+    width: 25px;
+    background-color: 1px solid #ffffff88;
+    transition: width .2s ease-in-out;
+    margin-bottom: 0.5rem;
+}
+
+#content hr.w-100 {
+    width: 100%;
+    
+}
+
+#content .event .text {
+
+}
+
+#error {
+    display: none;
+    width: 100%;
+    max-width: 50rem;
+    text-align: center;
+    background-color: #d1294222;
+    color: color-mix(in oklab, #d12942, white 75%);
+    border: 1px solid #d1294266;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+  position: sticky;
+  bottom: 0;
+}
+
+#footer-scrollbar {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+#footer-scrollbar-filled {
+    width: 0%;
+    border: 1px solid #29c3d1
+}
+#footer-scrollbar-unfilled {
+    flex-grow: 1;
+    border: 1px solid #ffffff22;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
+  padding: 2rem 0;
+  gap: 0.5rem;
+  background-color: #222;
+  color: #fff;
+}
+
+a {
+    color: #29c3d1;
+    transition: color .2s ease-in-out;
+    text-decoration: none;
+}
+a:hover {
+    color: #29c3d1dd;
+}
+a:active {
+    color: #29c3d188;
+}
+
+#preloader-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    width: 100dvw;
+    height: 100dvh;
+    background-color: #222;
+    z-index: 999;
+    opacity: 1;
+    transition: opacity .8s ease-out;
+    pointer-events: none;
+}
+#preloader-wrapper p {
+    color: #29c3d1;
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* HTML: <div class="loader"></div> */
+#preloader {
+  width: 1.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid #29c3d1;
+  animation:
+    l20-1 0.8s infinite linear alternate,
+    l20-2 1.6s infinite linear;
+}
+@keyframes l20-1{
+   0%    {clip-path: polygon(50% 50%,0       0,  50%   0%,  50%    0%, 50%    0%, 50%    0%, 50%    0% )}
+   12.5% {clip-path: polygon(50% 50%,0       0,  50%   0%,  100%   0%, 100%   0%, 100%   0%, 100%   0% )}
+   25%   {clip-path: polygon(50% 50%,0       0,  50%   0%,  100%   0%, 100% 100%, 100% 100%, 100% 100% )}
+   50%   {clip-path: polygon(50% 50%,0       0,  50%   0%,  100%   0%, 100% 100%, 50%  100%, 0%   100% )}
+   62.5% {clip-path: polygon(50% 50%,100%    0, 100%   0%,  100%   0%, 100% 100%, 50%  100%, 0%   100% )}
+   75%   {clip-path: polygon(50% 50%,100% 100%, 100% 100%,  100% 100%, 100% 100%, 50%  100%, 0%   100% )}
+   100%  {clip-path: polygon(50% 50%,50%  100%,  50% 100%,   50% 100%,  50% 100%, 50%  100%, 0%   100% )}
+}
+@keyframes l20-2{ 
+  0%    {transform:scaleY(1)  rotate(0deg)}
+  49.99%{transform:scaleY(1)  rotate(135deg)}
+  50%   {transform:scaleY(-1) rotate(0deg)}
+  100%  {transform:scaleY(-1) rotate(-135deg)}
+}

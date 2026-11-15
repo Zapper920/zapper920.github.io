@@ -1,0 +1,74 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <title>Formatting Data From a JavaScript Array of Objects</title>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body,
+    html {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      box-sizing: border-box;
+    }
+    main {
+      width: 100vw;
+      padding: 2rem;
+    }
+    h1 {
+      margin-bottom: 2rem;
+    }
+    .container {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      width: 100%;
+      gap: 2rem;
+    }
+    .pokemon {
+      display: flex;
+      flex-direction: column;
+      margin: 2rem 0;
+      gap: 0.5rem;
+      width: fit-content;
+      justify-content: center;
+      align-items: center;
+    }
+    .pokemon .img-wrapper {
+      width: 12rem;
+      height: 12rem;
+    }
+    .pokemon .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .pokemon * {
+      padding: 0;
+      margin: 0;
+    }
+  </style>
+
+  <body>
+    <main>
+      <h1>Formatting Data From a JavaScript Array of Objects</h1>
+      <!-- the empty div where the javascript will put things -->
+      <div class="container"></div>
+      <!-- link to the javascript - put it last so it won't complain 
+			   about the div above not existing yet -->
+      <script src="scriptObject.js"></script>
+    </main>
+  </body>
+</html>
