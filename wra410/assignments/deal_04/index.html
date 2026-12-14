@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Emscripten-Generated Code</title>
+    <style>
+        :root {
+            --margin: 10rem;
+        }
+        html, body {
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100dvw;
+            height: 100dvh;
+            background-color: #202020;
+        }
+        #canvas {
+            width: max(min(calc(100dvw - (2*var(--margin))), calc(100dvh - (2*var(--margin)))), 15rem);
+                aspect-ratio: 1/1;
+                height: auto;
+        }
+        @media (max-width: 992px) {
+            body {
+                margin: 0;
+                width: 100dvw;
+                height: 100dvh;
+            }
+            #canvas {
+                width: max(min(100dvw, 100dvh), 15rem);
+            }
+        }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+    <script>
+        const canvasElement = document.getElementById("canvas");
+        var Module = {
+            canvas: canvasElement,
+            locateFile: function(path, prefix) {
+            return "/build/wasm/" + path;
+        }
+        }
+    </script>
+    <script async type="text/javascript" src="/build/wasm/Main.js"></script>
+    <script>
+        
+    </script>
+    
+  </body>
+</html>
