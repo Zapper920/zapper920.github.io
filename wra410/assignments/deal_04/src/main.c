@@ -535,11 +535,6 @@ GLuint compile_shader(GLenum type, const char *source)
             *end = '\0';
         }
 
-        if (line_number >= 365 && line_number <= 380)
-        {
-            SDL_Log("%d: %s", line_number, line);
-        }
-
         if (!end)
         {
             break;
