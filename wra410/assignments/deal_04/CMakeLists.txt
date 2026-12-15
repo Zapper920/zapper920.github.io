@@ -17,6 +17,21 @@ target_link_libraries(Main PRIVATE
     SDL3_image::SDL3_image
 )
 
+set_property(
+    DIRECTORY
+    APPEND
+    PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/shaders"
+)
+set_property(
+    TARGET Main
+    APPEND
+    PROPERTY LINK_DEPENDS
+    "${CMAKE_SOURCE_DIR}/shaders"
+)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 if(EMSCRIPTEN)
     set_property(TARGET Main PROPERTY LINKER_LANGUAGE CXX)
 
@@ -26,5 +41,8 @@ if(EMSCRIPTEN)
         "-sALLOW_MEMORY_GROWTH=1"
         "-sMIN_WEBGL_VERSION=2"
         "-sMAX_WEBGL_VERSION=2"
+        "-sUSE_WEBGL2=1"
+        "--preload-file=${CMAKE_SOURCE_DIR}/shaders@/shaders"
+        "-sEXPORTED_RUNTIME_METHODS=['ccall']"
     )
 endif()
