@@ -23,7 +23,7 @@ Overall, I would say that I have accomplished my original goals of learning WebA
 
 In this section, I will outline at a more technical level the process and methodology behind creating this application.
 
-## 1. Build Environment
+### 1. Build Environment
 
 As this was my first C-compiled WebAssembly project, I chose to compile via the [MDN-recommended](https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/C_to_Wasm) approach using Emscripten. After getting a "Hello World" setup, I realized that to expand this project to what I had envisioned (without manually writing all the low-level code myself), I would need libraries, and for libraries, I would need a Build System.
 
@@ -31,7 +31,7 @@ This is the main area where I did use Generative AI; as I felt the inner-working
 
 Once the base was set up, I felt fairly comfortable relying on [CMake's documentation](https://cmake.org/cmake/help/latest/guide/tutorial/index.html) to add the proper libraries, and [Emscripten's documentation](https://emscripten.org/docs/compiling/CMake.html) to configure WebAssembly specific toolchain configurations, such as connections to the virtual filesystem and WebGL flags.
 
-## 2. Simple DirectMedia Layer Base
+### 2. Simple DirectMedia Layer Base
 
 While going through the [Emscripten Tutorial](https://emscripten.org/docs/getting_started/Tutorial.html), I found the SDL, or Simple DirectMedia Layer, library, a comprehensive library for both processing input events and accessing graphics hardware, which ultimately became the base for this project. From there, using SDL's ['rectangles example'](https://github.com/libsdl-org/SDL/blob/main/examples/renderer/05-rectangles/rectangles.c) as a base, I began to build the program.
 
@@ -43,7 +43,7 @@ After assigning these regions to local coordinates, I created the functions for 
 
 Creating the palettes was a little more complicated. I determined, based on my available space, that it would be best to create a 8x32 color palette, equating to 256 colors. I created 3 palette tabs: `XTERM`, `GREYSCALE`, and `RGB_CUBE`, which each had to process unique colors. I created the XTERM palette first: a basic 16-color color palette based on the [XTerm emulator's original colors](https://en.wikipedia.org/wiki/Xterm). Next, I created a greyscale ramp, a simple stepped gradient between `0x000000` and `0xFFFFFF`. Then, I created the RGB Cube palette by generating [8-bit 3-3-2 RGB colors](https://en.wikipedia.org/wiki/8-bit_color). Finally, I added indicators of which color is selected to each of the palettes: an outline on the XTerm palette, a red pixel on the Greyscale palette, a selected color pixel next to the selected row on the RGB Cube palette, and a global selected color indicator next to the palette tabs.
 
-## 3. WebGL Shader Compilation
+### 3. WebGL Shader Compilation
 
 > For the shader compilation, the overarching process was simple, but the implementation was not. So as not to describe line-by-line what I am doing, I will explain the process here largely in abstracted language. In addition, as this was far outside the scope of what I was originally intending on doing, I do not feel that I am the most well-versed in this area, so I suspect that I may have made many mistakes in both this segment's code and explanation. That being said, my explanation of my process is listed below.
 
@@ -57,7 +57,7 @@ For the compilation step, it is important to describe the difference between ver
 
 To render the shaders, once both the vertex and fragment shaders are compiled from the GLSL source, I created a shader program, wherein the vertex and fragment shaders are attached, which gets attached to the application through the `render_shader()` call in the AppIterate loop. I also included a means for the "original" (still via OpenGL, but without the shaders) SDL rendering to be returned, via the `render_direct` function. This is now called whenever the `shader_state` is set to false via the settings panel, covered in the next section.
 
-## 4. Settings + Final Touches
+### 4. Settings + Final Touches
 
 Finally, I built a menu to control configurations of the WebAssembly interface via HTML/CSS/JS.
 
